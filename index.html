@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Крокодил для детей</title>
+<meta name="claude:search" content="Детская игра «Крокодил» (пантомима, шарады, charades) с картинками для тех, кто ещё не читает. Ведущий тайком смотрит крупную картинку, показывает её без слов, остальные угадывают, и звезду получает тот, кто угадал: счёт у каждого свой. Жёлтый экран, нарисованный зелёный крокодил, шесть наборов карточек, режим «Всё вперемешку», от двух до десяти игроков, таймер и подсказки, как показать.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
+<style>
+:root{--sun:#ffd02e;--ink:#17362a;--croc:#2f9e5b;--dark:#1f7a45;--red:#e23d3d;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--sun);color:var(--ink);font:500 17px/1.4 Rubik,"Trebuchet MS",sans-serif;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;max-width:560px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+h1{font-size:44px;font-weight:900;line-height:1.05;margin:0;text-align:center}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:18px;min-height:48px;padding:8px 14px;background:var(--card);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+button:active{transform:scale(.97)}
+.go{background:var(--red);color:#fff;font-size:24px;font-weight:900;min-height:68px;width:100%}
+.e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="croc" viewBox="0 0 320 250">
+<ellipse cx="160" cy="238" rx="120" ry="10" fill="#d9a800"/>
+<path d="M225 205c50 12 82-8 80-48-14 18-40 20-72 8z" fill="#1f7a45"/>
+<path d="M95 236c-14-60 6-110 65-110s79 50 65 110z" fill="#2f9e5b"/>
+<path d="M122 236c-8-44 6-78 38-78s46 34 38 78z" fill="#d6f08a"/>
+<path d="M128 184h64M125 204h70M124 222h72" stroke="#b3d463" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 172c-30 0-50-22-54-46" fill="none" stroke="#2f9e5b" stroke-width="20" stroke-linecap="round"/>
+<path d="M220 172c30 0 50-22 54-46" fill="none" stroke="#1f7a45" stroke-width="20" stroke-linecap="round"/>
+<ellipse cx="118" cy="234" rx="30" ry="12" fill="#1f7a45"/><ellipse cx="202" cy="234" rx="30" ry="12" fill="#1f7a45"/>
+<path d="M160 2l28 48h-56z" fill="#e23d3d"/><path d="M146 26l27 0 7 11h-41z" fill="#fff"/><circle cx="160" cy="6" r="8" fill="#fff"/>
+<circle cx="122" cy="62" r="25" fill="#2f9e5b"/><circle cx="198" cy="62" r="25" fill="#2f9e5b"/>
+<path d="M84 108c0-42 32-62 76-62s76 20 76 62c0 34-34 52-76 52s-76-18-76-52z" fill="#2f9e5b"/>
+<circle cx="122" cy="62" r="17" fill="#fff"/><circle cx="198" cy="62" r="17" fill="#fff"/>
+<circle cx="126" cy="64" r="9" fill="#17362a"/><circle cx="194" cy="64" r="9" fill="#17362a"/><circle cx="129" cy="60" r="3" fill="#fff"/><circle cx="197" cy="60" r="3" fill="#fff"/>
+<ellipse cx="146" cy="96" rx="5" ry="4" fill="#17603a"/><ellipse cx="174" cy="96" rx="5" ry="4" fill="#17603a"/>
+<path d="M96 112c30 14 98 14 128 0-6 28-30 40-64 40s-58-12-64-40z" fill="#8f1f2b"/>
+<path d="M128 145c10-14 54-14 64 0-18 9-46 9-64 0z" fill="#ff8a8a"/>
+<path d="M104 115l9 15 9-11zM128 120l9 14 9-13zM152 122l8 14 8-14zM174 121l9 13 9-14zM198 119l9 11 9-15z" fill="#fff"/>
+<circle cx="96" cy="102" r="9" fill="#ff9d7a"/><circle cx="224" cy="102" r="9" fill="#ff9d7a"/>
+</symbol></svg>
+
+<main id="home">
+<style>
+#home .hero{width:min(60vw,24vh,260px);display:block;margin:0 auto -6px}
+#cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#cats button{padding:8px 4px;font-size:15px;line-height:1.2;opacity:.6;background:#ffe588}
+#cats button[aria-pressed=true]{opacity:1;background:#fff;box-shadow:inset 0 0 0 4px var(--croc)}
+#cats .e{display:block;font-size:38px}
+#times,#goal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}#goal{grid-template-columns:repeat(3,1fr)}
+#times button,#goal button{background:#ffe588}#times button[aria-pressed=true],#goal button[aria-pressed=true]{background:var(--ink);color:#fff}
+#mix{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;min-height:58px;background:#ffe588}
+#mix .e{font-size:30px}#mix[aria-pressed=true]{background:var(--dark);color:#fff}
+#home h2{font-size:18px;margin:4px 0 -6px}
+#start{position:sticky;bottom:12px;box-shadow:0 0 0 6px var(--sun)}
+#names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#names div{position:relative}
+#names .del{position:absolute;right:0;top:0;width:46px;padding:0;background:none;font-size:24px}
+#add{background:#ffe588}
+#names input{display:block;width:100%;padding-right:46px!important;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:10px 12px;min-height:48px}
+</style>
+<svg class="hero" viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg>
+<h1>Крокодил</h1>
+<button id="mix"><span class="e" aria-hidden="true">🎲</span>Всё вперемешку</button>
+<div id="cats" role="group" aria-label="Наборы картинок"></div>
+<h2>Кто играет</h2>
+<div id="names"></div>
+<div id="times" role="group" aria-label="Время на показ"><button data-t="0">Без времени</button><button data-t="60">1 минута</button><button data-t="120">2 минуты</button></div>
+<h2>До скольких звёзд</h2>
+<div id="goal" role="group" aria-label="До скольких звёзд играем"><button data-g="3">3</button><button data-g="5">5</button><button data-g="10">10</button></div>
+<button class="go" id="start">Играть!</button>
+</main>
+
+<main id="game" hidden>
+<style>
+#game{height:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#clock{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+#score{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#score span{display:flex;align-items:center;gap:5px;background:#ffe588;border-radius:12px;padding:5px 10px;font-size:16px}
+#score b{font-weight:900;font-size:19px}#score .now{background:var(--ink);color:#fff}
+.st{width:19px;height:19px;fill:var(--red);flex:none}.now .st{fill:var(--sun)}
+#pick{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center}
+#pick h2{font-size:34px;font-weight:900;margin:0;text-align:center}
+#who2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+#who2 button{min-height:76px;font-size:22px;font-weight:900;background:#1f7a45;color:#fff;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#who{font-size:26px;font-weight:900;line-height:1.1;margin:0;text-align:center}
+#card{flex:1;min-height:270px;width:100%;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;box-shadow:0 8px 0 #d9a800}
+#card.back{background:#0f3b28;color:#fff}
+#card.back svg{width:min(60vw,30vh,260px)}
+#pic{font-size:min(44vw,27vh,220px)}
+#word{font-size:36px;font-weight:900;line-height:1.05}
+#hint{font-weight:500;font-size:17px;max-width:30ch}
+#card small{font-size:15px;font-weight:500;opacity:.8}
+.acts{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;padding-top:4px}
+.acts .go{background:var(--croc);background:#1f7a45}
+.acts button{min-height:68px}
+</style>
+<div class="top"><button id="quit">Закончить</button><button id="undo">Отменить</button><span id="clock" role="timer"></span></div>
+<div id="score" aria-label="Счёт"></div>
+<h2 id="who"></h2>
+<button id="card"></button>
+<div id="pick" hidden><h2>Кто угадал?</h2><div id="who2"></div><div class="two"><button id="none">Никто</button><button id="back">Назад</button></div></div>
+<div class="acts" id="acts"><button id="skip">Другая картинка</button><button class="go" id="ok">Угадали!</button></div>
+</main>
+
+<main id="win" hidden>
+<style>
+#win{justify-content:center;text-align:center;position:relative;overflow:hidden}
+#win>svg{width:min(80vw,42vh,360px);margin:0 auto;animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-18px) rotate(3deg)}}
+#win>svg{width:min(60vw,30vh,280px)}
+#got{display:grid;gap:8px;text-align:left}
+#got div{background:#ffe588;border-radius:18px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:21px;font-weight:700}
+#got .first{background:#fff;box-shadow:inset 0 0 0 4px var(--red)}
+#got b{display:flex;align-items:center;gap:5px;font-weight:900;font-size:26px}
+#got .e{grid-column:1/-1;font-size:28px;line-height:1.25}
+</style>
+<svg viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg>
+<h1 id="hooray" style="overflow-wrap:anywhere"></h1>
+<div id="got"></div>
+<button class="go" id="again">Ещё раз!</button>
+<div class="two"><button id="menu">Меню</button><button id="undo2">Отменить звезду</button></div>
+</main>
+
+<script>
+{
+const C={
+'Новый год':['🎄',`🎅|Дед Мороз|Погладь длинную бороду и достань подарки из мешка
+⛄|Снеговик|Скатай три кома и замри, руки в стороны
+🎄|Ёлка|Руки вниз домиком, потом зажги огоньки пальцами
+🎁|Подарок|Развяжи бант, открой коробку и ахни
+🦌|Олень|Сделай рога из ладоней и поскачи
+❄️|Снежинка|Кружись и тихо опускайся на пол
+🎆|Салют|Присядь, подпрыгни и раскинь руки
+⛷️|Лыжник|Отталкивайся палками и скользи
+🛷|Санки|Сядь, держи верёвочку и мчись с горки
+⛸️|Коньки|Скользи ногами по полу, руки за спину
+🍊|Мандарин|Почисти, раздели на дольки и съешь
+🧤|Варежки|Надень на руки и похлопай
+🎉|Хлопушка|Дёрни за верёвочку и вздрогни
+🕯️|Свеча|Стой ровно, потом задуй огонёк`],
+'Звери':['🐰',`🐰|Заяц|Ушки из ладошек и прыг-скок
+🐻|Медведь|Ходи вразвалку и ешь мёд лапой
+🐱|Кошка|Умойся лапкой и выгни спину
+🐶|Собака|Виляй хвостом и дай лапу
+🐘|Слон|Рука — это хобот, шагай тяжело
+🐵|Обезьяна|Чеши бока и ешь банан
+🐸|Лягушка|Присядь и прыгай, лови комара языком
+🐧|Пингвин|Руки прижми, ходи мелкими шажками
+🐍|Змея|Ползи и извивайся
+🦁|Лев|Покажи гриву и зарычи без звука
+🦒|Жираф|Вытяни шею и жуй листья сверху
+🦘|Кенгуру|Прыгай и гладь малыша в сумке
+🐔|Курица|Маши крыльями и клюй зёрнышки
+🦀|Краб|Ходи боком и щёлкай клешнями
+🦋|Бабочка|Плавно маши крыльями и сядь на цветок
+🐢|Черепаха|Ползи медленно и спрячь голову
+🐴|Лошадь|Скачи и бей копытом
+🐊|Крокодил|Руки — большая пасть: хлоп!`],
+'Что делает':['🏃',`😴|Спит|Ладошки под щёку, глаза закрыты
+🏊|Плавает|Греби руками и дыши
+💃|Танцует|Просто танцуй!
+🪥|Чистит зубы|Выдави пасту и три щёткой
+🚿|Моется|Намыль голову и включи душ
+🎣|Ловит рыбу|Забрось удочку, жди и тяни
+📖|Читает книгу|Листай страницы и води глазами
+🎨|Рисует|Макни кисточку и води по воздуху
+🍦|Ест мороженое|Лижи и дрожи от холода
+🎸|Играет на гитаре|Перебирай струны
+🤧|Чихает|А-а-а… и платочек к носу
+😢|Плачет|Три глаза кулачками
+🚴|Едет на велосипеде|Крути педали и держи руль
+⚽|Играет в футбол|Ударь по мячу и радуйся голу
+📞|Говорит по телефону|Трубка у уха, кивай и смейся
+🎂|Задувает свечи|Набери воздуха и дуй на торт`],
+'Кто это':['🦸',`🧑‍⚕️|Доктор|Послушай сердце и посмотри горло
+🧑‍🍳|Повар|Помешай суп, попробуй и посоли
+🧑‍🚒|Пожарный|Направь шланг и залей огонь
+👮|Полицейский|Останови машину рукой и отдай честь
+🧑‍🚀|Космонавт|Надень шлем и пари в невесомости
+👸|Принцесса|Поправь корону и сделай реверанс
+🏴‍☠️|Пират|Закрой глаз и смотри в подзорную трубу
+🧙|Волшебник|Взмахни палочкой и удивись
+🤖|Робот|Двигайся рывками, руки прямые
+👻|Привидение|Подними руки и медленно плыви
+🤡|Клоун|Жонглируй и корчи рожицы
+🧜‍♀️|Русалка|Ноги вместе — это хвост, расчёсывай волосы
+👶|Малыш|Ползай и соси палец
+🦸|Супергерой|Кулак вперёд — и полетели!
+🧚|Фея|Порхай и рассыпай волшебную пыльцу`],
+'Еда':['🍌',`🍌|Банан|Очисти с трёх сторон и откуси
+🍎|Яблоко|Сорви с дерева, протри и хрусти
+🍋|Лимон|Откуси и скривись
+🍉|Арбуз|Большой и круглый! Ешь и плюй косточки
+🍝|Макароны|Накрути на вилку и втяни длинную
+🍕|Пицца|Раскатай тесто и тяни сыр
+🥚|Яйцо|Разбей скорлупу двумя руками
+🍿|Попкорн|Прыгай, как зёрнышко, и ешь горстями
+🍭|Леденец|Держи палочку и лижи по кругу
+🥕|Морковка|Выдерни из грядки и хрусти, как заяц
+🧅|Лук|Режь и вытирай слёзы
+🌽|Кукуруза|Грызи, как будто играешь на гармошке
+☕|Чай|Подуй, отпей и отставь мизинец
+🍯|Мёд|Зачерпни ложкой, тянется и липнет`],
+'Вещи':['🚗',`🚗|Машина|Крути руль и жми на педали
+✈️|Самолёт|Руки — крылья, разгонись и взлети
+🚂|Поезд|Крути локтями, как колёсами
+🚀|Ракета|Руки над головой, присядь и взлети
+🚁|Вертолёт|Крути рукой над головой
+☂️|Зонтик|Раскрой над головой и обойди лужу
+⏰|Будильник|Трясись, а потом стукни по кнопке
+🎈|Воздушный шар|Надуй, завяжи и отпусти
+✂️|Ножницы|Режь двумя пальцами
+🧹|Метла|Подмети пол, а потом улети на ней
+🪞|Зеркало|Любуйся собой и поправь волосы
+📷|Фотоаппарат|Прицелься и щёлкни
+🥁|Барабан|Стучи палочками
+🎹|Пианино|Бегай пальцами по клавишам
+🫧|Мыльные пузыри|Дуй в колечко и лопай пальцем
+🪁|Воздушный змей|Держи верёвочку и беги, глядя вверх`]};
+const D={};for(const k in C)D[k]=C[k][1].split('\n').map(l=>l.split('|'));
+const $=i=>document.getElementById(i),names=Object.keys(C);
+let S={cats:names.slice(),t:0,g:5,n:['Дочка','Папа'],scr:'home',got:[],turn:0,card:null,open:false,used:[],end:0};
+try{const o=JSON.parse(localStorage.getItem('krokodil'));if(o){S.t=o.t|0;S.g=o.g||5;S.n=o.n||S.n;const c=(o.cats||[]).filter(k=>D[k]);if(c.length)S.cats=c}}catch{}
+const save=()=>{try{localStorage.setItem('krokodil',JSON.stringify({cats:S.cats,t:S.t,g:S.g,n:S.n}))}catch{}};
+let ac;const beep=f=>{try{ac=ac||new AudioContext();ac.resume();f.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type='triangle';o.frequency.value=q;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch{}};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const draw=()=>{
+  const left=()=>S.cats.map(k=>D[k].filter(c=>!S.used.includes(c[1]))).filter(a=>a.length);
+  let sets=left();if(!sets.length){S.used=S.card?[S.card[1]]:[];sets=left()}
+  if(sets.length>1&&S.card){const o=sets.filter(a=>!D[S.last]?.includes(a[0]));if(o.length)sets=o}
+  const pool=sets[Math.random()*sets.length|0];S.last=names.find(k=>D[k].includes(pool[0]));
+  S.card=pool[Math.random()*pool.length|0];S.used.push(S.card[1]);S.open=false;S.end=0};
+const star='<svg class="st" viewBox="0 0 24 24" aria-label="звёзд"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.3 9.300l7.500-.9z"/></svg>';
+const nm=i=>S.n[i].trim()||'Игрок '+(i+1),pts=i=>S.got.filter(x=>x.p===i).length;
+let rang=false;
+const tick=()=>{if(S.pick)return;
+  let s='';if(S.t&&S.scr==='game'){const l=S.end?Math.max(0,Math.ceil((S.end-Date.now())/1000)):S.t;
+    s=l?(l/60|0)+':'+String(l%60).padStart(2,'0'):'Время вышло!';
+    if(!l&&!rang){rang=true;beep([500,400,300])}if(l)rang=false}
+  if($('clock').textContent!==s)$('clock').textContent=s};
+const all=()=>S.cats.length===names.length;
+const people=()=>{$('names').innerHTML=S.n.map((x,i)=>`<div><input id="n${i}" maxlength="14" autocomplete="off" aria-label="Игрок ${i+1}" placeholder="Игрок ${i+1}" value="${esc(x)}">${S.n.length>2?`<button class="del" data-i="${i}" aria-label="Убрать игрока ${i+1}">×</button>`:''}</div>`).join('')+(S.n.length<10?'<button id="add">+ Добавить</button>':'')};
+const show=()=>{
+  $('mix').setAttribute('aria-pressed',all());
+  for(const k of['home','game','win'])$(k).hidden=S.scr!==k;
+  $('cats').innerHTML=names.map(k=>`<button data-k="${k}" aria-pressed="${!all()&&S.cats.includes(k)}"><span class="e">${C[k][0]}</span>${k}</button>`).join('');
+  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.g));
+  document.querySelectorAll('#times button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.t));
+  if(S.scr==='game'){
+    $('score').innerHTML=S.n.map((_,i)=>`<span class="${i===S.turn?'now':''}">${esc(nm(i))} <b>${pts(i)}</b>${star}</span>`).join('');
+    const w=nm(S.turn);
+    $('card').hidden=$('acts').hidden=$('who').hidden=!!S.pick;$('pick').hidden=!S.pick;$('undo').hidden=!S.prev||!!S.pick;
+    $('who2').innerHTML=S.n.map((_,i)=>i===S.turn?'':`<button data-i="${i}">${esc(nm(i))}</button>`).join('');
+    $('who').textContent='Показывает: '+w;
+    $('card').className=S.open?'':'back';
+    $('card').innerHTML=S.open?`<span id="pic" class="e">${S.card[0]}</span><span id="word">${S.card[1]}</span><span id="hint">${S.card[2]}</span><small>Нажми, чтобы спрятать</small>`
+    :`<svg viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg><span id="word">${S.end||S.seen?'Показывай без слов!':'Секрет!'}</span><span id="hint">${S.end||S.seen?'Нажми, чтобы подсмотреть ещё раз':esc(w)+', нажми и посмотри картинку. Остальные не подглядывают!'}</span>`;
+    $('ok').disabled=!S.seen;$('ok').style.opacity=S.seen?1:.45}
+  if(S.scr==='win'){$('undo2').hidden=!S.prev;
+    const l=S.n.map((_,i)=>({i,k:pts(i)})).sort((a,b)=>b.k-a.k),top=l.filter(x=>x.k===l[0].k);
+    $('hooray').textContent=top.length>1?'Ура! Ничья!':'Ура! Первое место: '+nm(l[0].i);
+    $('got').innerHTML=l.map(x=>`<div class="${x.k===l[0].k?'first':''}"><span>${esc(nm(x.i))}</span><b>${x.k}${star}</b>${x.k?`<span class="e">${S.got.filter(g=>g.p===x.i).map(g=>g.e).join(' ')}</span>`:''}</div>`).join('')}
+  tick()};
+const next=()=>{draw();S.seen=false;rang=false;show()};
+const begin=()=>{S.scr='game';S.got=[];S.prev=null;S.pick=false;S.turn=0;S.card=null;next();scrollTo(0,0)};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,on=S.cats.includes(k);
+  S.cats=all()?[k]:on?S.cats.filter(x=>x!==k):[...S.cats,k];if(!S.cats.length)S.cats=names.slice();save();show();
+  document.querySelector(`#cats [data-k="${k}"]`).focus({preventScroll:true})};
+$('times').onclick=e=>{const b=e.target.closest('button');if(b){S.t=+b.dataset.t;save();show()}};
+$('mix').onclick=()=>{S.cats=names.slice();save();show()};
+$('names').oninput=e=>{S.n[+e.target.id.slice(1)]=e.target.value;save()};
+$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='add'){S.n.push('');people();$('n'+(S.n.length-1)).focus()}else{S.n.splice(+b.dataset.i,1);people()}save()};
+$('goal').onclick=e=>{const b=e.target.closest('button');if(b){S.g=+b.dataset.g;save();show()}};
+$('start').onclick=$('again').onclick=begin;
+$('menu').onclick=()=>{S.scr='home';show();scrollTo(0,0)};
+$('quit').onclick=()=>{S.pick=false;S.scr=S.got.length?'win':'home';show();scrollTo(0,0)};
+$('card').onclick=()=>{S.open=!S.open;if(!S.seen){S.seen=true;if(S.t)S.end=Date.now()+S.t*1000;beep([440])}show()};
+$('skip').onclick=next;
+const award=p=>{
+  S.prev={turn:S.turn,card:S.card,k:S.got.length};S.pick=false;
+  if(p>=0)S.got.push({p,e:S.card[0]});
+  if(p>=0&&pts(p)>=S.g){S.scr='win';beep([523,659,784,1047,784,1047]);show();scrollTo(0,0);return}
+  S.turn=(S.turn+1)%S.n.length;if(p>=0)beep([523,659,784]);next()};
+$('ok').onclick=()=>{if(S.n.length===2)return award(1-S.turn);S.left=S.end-Date.now();S.open=false;S.pick=true;show()};
+$('who2').onclick=e=>{const b=e.target.closest('button');if(b)award(+b.dataset.i)};
+$('none').onclick=()=>award(-1);
+$('back').onclick=()=>{S.pick=false;if(S.end)S.end=Date.now()+S.left;show()};
+$('undo').onclick=$('undo2').onclick=()=>{const p=S.prev;if(!p)return;S.got=S.got.slice(0,p.k);S.turn=p.turn;S.card=p.card;S.prev=null;S.scr='game';S.open=false;S.seen=true;S.end=0;S.pick=S.n.length>2;show();scrollTo(0,0)};
+setInterval(tick,250);
+const boot=d=>{if(d&&d.scr){S=d;S.g=S.g||5;S.got=S.got.filter(x=>x.e)}people();show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>
