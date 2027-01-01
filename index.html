@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Крокодил для детей</title>
-<meta name="claude:search" content="Детская игра «Крокодил» (пантомима, шарады, charades) с картинками для тех, кто ещё не читает. Ведущий тайком смотрит крупную картинку, показывает её без слов, остальные угадывают, и тот, кто угадал, получает звезду и показывает следующим; счёт у каждого свой. Жёлтый экран, нарисованный зелёный крокодил, шесть наборов карточек, режим «Всё вперемешку», от двух до десяти игроков, таймер и подсказки, как показать.">
+<meta id="desc" name="claude:search" content="Детская игра «Крокодил» (пантомима, шарады, charades) с картинками для тех, кто ещё не читает. Ведущий тайком смотрит крупную картинку, показывает её без слов, остальные угадывают, и тот, кто угадал, получает звезду и показывает следующим; счёт у каждого свой. Жёлтый экран, нарисованный зелёный крокодил, шесть наборов карточек, режим «Всё вперемешку», от двух до десяти игроков, таймер и подсказки, как показать.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
 <style>
@@ -46,6 +46,9 @@ button:active{transform:scale(.97)}
 
 <main id="home">
 <style>
+#lang{display:flex;justify-content:flex-end;gap:4px;align-self:flex-end;background:#ffe588;border-radius:18px;padding:4px}
+#lang button{min-width:56px;min-height:44px;padding:4px 12px;background:none;border-radius:14px;font-size:16px;font-weight:900}
+#lang button[aria-pressed=true]{background:var(--ink);color:#fff}
 #home .hero{width:min(60vw,24vh,260px);display:block;margin:0 auto -6px}
 #cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #cats button{padding:8px 4px;font-size:15px;line-height:1.2;opacity:.6;background:#ffe588}
@@ -63,16 +66,17 @@ button:active{transform:scale(.97)}
 #add{background:#ffe588}
 #names input{display:block;width:100%;padding-right:46px!important;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:10px 12px;min-height:48px}
 </style>
+<div id="lang" role="group" data-ta="langLabel"><button data-l="ru" lang="ru">RU</button><button data-l="en" lang="en">EN</button></div>
 <svg class="hero" viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg>
-<h1>Крокодил</h1>
-<button id="mix"><span class="e" aria-hidden="true">🎲</span>Всё вперемешку</button>
-<div id="cats" role="group" aria-label="Наборы картинок"></div>
-<h2>Кто играет</h2>
+<h1 data-tx="h1">Крокодил</h1>
+<button id="mix"><span class="e" aria-hidden="true">🎲</span><span data-tx="mix">Всё вперемешку</span></button>
+<div id="cats" role="group" data-ta="sets"></div>
+<h2 data-tx="who">Кто играет</h2>
 <div id="names"></div>
-<div id="times" role="group" aria-label="Время на показ"><button data-t="0">Без времени</button><button data-t="60">1 минута</button><button data-t="120">2 минуты</button></div>
-<h2>До скольких звёзд</h2>
-<div id="goal" role="group" aria-label="До скольких звёзд играем"><button data-g="3">3</button><button data-g="5">5</button><button data-g="10">10</button></div>
-<button class="go" id="start">Играть!</button>
+<div id="times" role="group" data-ta="time"><button data-t="0" data-tx="t0">Без времени</button><button data-t="60" data-tx="t1">1 минута</button><button data-t="120" data-tx="t2">2 минуты</button></div>
+<h2 data-tx="goalH">До скольких звёзд</h2>
+<div id="goal" role="group" data-ta="goalA"><button data-g="3">3</button><button data-g="5">5</button><button data-g="10">10</button></div>
+<button class="go" id="start" data-tx="play">Играть!</button>
 </main>
 
 <main id="game" hidden>
@@ -101,12 +105,12 @@ button:active{transform:scale(.97)}
 .acts .go{background:var(--croc);background:#1f7a45}
 .acts button{min-height:68px}
 </style>
-<div class="top"><button id="quit">Закончить</button><button id="undo">Отменить</button><span id="clock" role="timer"></span></div>
-<div id="score" aria-label="Счёт"></div>
+<div class="top"><button id="quit" data-tx="quit">Закончить</button><button id="undo" data-tx="undo">Отменить</button><span id="clock" role="timer"></span></div>
+<div id="score" data-ta="score"></div>
 <h2 id="who"></h2>
 <button id="card"></button>
-<div id="pick" hidden><h2>Кто угадал?</h2><div id="who2"></div><div class="two"><button id="none">Никто</button><button id="back">Назад</button></div></div>
-<div class="acts" id="acts"><button id="skip">Другая картинка</button><button class="go" id="ok">Угадали!</button></div>
+<div id="pick" hidden><h2 data-tx="guessed">Кто угадал?</h2><div id="who2"></div><div class="two"><button id="none" data-tx="nobody">Никто</button><button id="back" data-tx="back">Назад</button></div></div>
+<div class="acts" id="acts"><button id="skip" data-tx="skip">Другая картинка</button><button class="go" id="ok" data-tx="ok">Угадали!</button></div>
 </main>
 
 <main id="win" hidden>
@@ -124,197 +128,206 @@ button:active{transform:scale(.97)}
 <svg viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg>
 <h1 id="hooray" style="overflow-wrap:anywhere"></h1>
 <div id="got"></div>
-<button class="go" id="again">Ещё раз!</button>
-<div class="two"><button id="menu">Меню</button><button id="undo2">Отменить звезду</button></div>
+<button class="go" id="again" data-tx="again">Ещё раз!</button>
+<div class="two"><button id="menu" data-tx="menu">Меню</button><button id="undo2" data-tx="undo2">Отменить звезду</button></div>
 </main>
 
 <script>
 {
 const C={
-'Новый год':['🎄',`🎅|Дед Мороз|Погладь длинную бороду и достань подарки из мешка
-⛄|Снеговик|Скатай три кома и замри, руки в стороны
-🎄|Ёлка|Руки вниз домиком, потом зажги огоньки пальцами
-🎁|Подарок|Развяжи бант, открой коробку и ахни
-🦌|Олень|Сделай рога из ладоней и поскачи
-❄️|Снежинка|Кружись и тихо опускайся на пол
-🎆|Салют|Присядь, подпрыгни и раскинь руки
-⛷️|Лыжник|Отталкивайся палками и скользи
-🛷|Санки|Сядь, держи верёвочку и мчись с горки
-⛸️|Коньки|Скользи ногами по полу, руки за спину
-🍊|Мандарин|Почисти, раздели на дольки и съешь
-🧤|Варежки|Надень на руки и похлопай
-🎉|Хлопушка|Дёрни за верёвочку и вздрогни
-🕯️|Свеча|Стой ровно, потом задуй огонёк
-🧊|Сосулька|Вытянись в струнку и капай с носа
-🧣|Шарф|Обмотай шею и завяжи узелок
-🎊|Конфетти|Подбрось вверх и смотри, как сыплется
-🏒|Хоккей|Веди шайбу клюшкой и забей гол
-🔔|Колокольчик|Покачивайся из стороны в сторону: динь-дон
-🍪|Пряник|Укрась глазурью и откуси
-🌟|Звезда на ёлке|Встань на цыпочки и надень звезду на макушку
-🥶|Мороз|Трясись, дыши на ладошки и три уши
-🧦|Тёплые носки|Натяни на ноги и пошевели пальцами
-🌨️|Снегопад|Подставь ладошки и лови снежинки языком
-🎶|Хоровод|Держи соседей за руки и иди по кругу`],
-'Звери':['🐰',`🐰|Заяц|Ушки из ладошек и прыг-скок
-🐻|Медведь|Ходи вразвалку и ешь мёд лапой
-🐱|Кошка|Умойся лапкой и выгни спину
-🐶|Собака|Виляй хвостом и дай лапу
-🐘|Слон|Рука — это хобот, шагай тяжело
-🐵|Обезьяна|Чеши бока и ешь банан
-🐸|Лягушка|Присядь и прыгай, лови комара языком
-🐧|Пингвин|Руки прижми, ходи мелкими шажками
-🐍|Змея|Ползи и извивайся
-🦁|Лев|Покажи гриву и зарычи без звука
-🦒|Жираф|Вытяни шею и жуй листья сверху
-🦘|Кенгуру|Прыгай и гладь малыша в сумке
-🐔|Курица|Маши крыльями и клюй зёрнышки
-🦀|Краб|Ходи боком и щёлкай клешнями
-🦋|Бабочка|Плавно маши крыльями и сядь на цветок
-🐢|Черепаха|Ползи медленно и спрячь голову
-🐴|Лошадь|Скачи и бей копытом
-🐊|Крокодил|Руки — большая пасть: хлоп!
-🐭|Мышка|Поджми лапки, шмыгай и нюхай сыр
-🐷|Поросёнок|Сделай пальцем пятачок и валяйся в луже
-🐮|Корова|Рога из пальцев, жуй траву
-🐑|Овечка|Покажи кудряшки и щипли травку
-🦊|Лиса|Помаши пушистым хвостом и крадись на цыпочках
-🐺|Волк|Подними голову к луне и вой без звука
-🦉|Сова|Сделай круглые глаза из пальцев и крути головой
-🐟|Рыбка|Ладошка — плавник, открывай и закрывай рот
-🐝|Пчела|Лети зигзагом и садись на цветы
-🐌|Улитка|Домик на спине, ползи очень-очень медленно
-🦆|Утка|Ходи вперевалку, руки — крылышки
-🐿️|Белка|Грызи орешек, держа его двумя лапками
-🦔|Ёжик|Свернись клубочком, пальцы — иголки
-🐬|Дельфин|Ныряй дугой и выпрыгивай из воды
-🐙|Осьминог|Шевели руками во все стороны сразу`],
-'Что делает':['🏃',`😴|Спит|Ладошки под щёку, глаза закрыты
-🏊|Плавает|Греби руками и дыши
-💃|Танцует|Просто танцуй!
-🪥|Чистит зубы|Выдави пасту и три щёткой
-🚿|Моется|Намыль голову и включи душ
-🎣|Ловит рыбу|Забрось удочку, жди и тяни
-📖|Читает книгу|Листай страницы и води глазами
-🎨|Рисует|Макни кисточку и води по воздуху
-🍦|Ест мороженое|Лижи и дрожи от холода
-🎸|Играет на гитаре|Перебирай струны
-🤧|Чихает|А-а-а… и платочек к носу
-😢|Плачет|Три глаза кулачками
-🚴|Едет на велосипеде|Крути педали и держи руль
-⚽|Играет в футбол|Ударь по мячу и радуйся голу
-📞|Говорит по телефону|Трубка у уха, кивай и смейся
-🎂|Задувает свечи|Набери воздуха и дуй на торт
-🏃|Бегает|Беги на месте быстро-быстро
-🤸|Делает зарядку|Наклоны, приседания, руки вверх
-🧹|Подметает|Мети пол веником и собери в совок
-🍳|Жарит яичницу|Разбей яйцо на сковородку и переверни
-😂|Смеётся|Держись за живот и хохочи без звука
-🥱|Зевает|Широко открой рот и сладко потянись
-🤫|Секретничает|Шепни на ушко и прижми палец к губам
-🏀|Играет в баскетбол|Веди мяч и брось в кольцо
-🧗|Лезет на гору|Цепляйся руками и подтягивайся вверх
-🙈|Прячется|Закрой глаза ладошками: меня нет!
-🎤|Поёт|Держи микрофон и широко открывай рот
-🏋️|Поднимает штангу|Присядь, ухватись и подними тяжесть над головой
-🛹|Катается на скейте|Оттолкнись ногой и балансируй руками
-🥊|Боксирует|Прыгай и бей кулаками воздух
-🌱|Поливает цветы|Возьми лейку и полей каждый цветок`],
-'Кто это':['🦸',`🧑‍⚕️|Доктор|Послушай сердце и посмотри горло
-🧑‍🍳|Повар|Помешай суп, попробуй и посоли
-🧑‍🚒|Пожарный|Направь шланг и залей огонь
-👮|Полицейский|Останови машину рукой и отдай честь
-🧑‍🚀|Космонавт|Надень шлем и пари в невесомости
-👸|Принцесса|Поправь корону и сделай реверанс
-🏴‍☠️|Пират|Закрой глаз и смотри в подзорную трубу
-🧙|Волшебник|Взмахни палочкой и удивись
-🤖|Робот|Двигайся рывками, руки прямые
-👻|Привидение|Подними руки и медленно плыви
-🤡|Клоун|Жонглируй и корчи рожицы
-🧜‍♀️|Русалка|Ноги вместе — это хвост, расчёсывай волосы
-👶|Малыш|Ползай и соси палец
-🦸|Супергерой|Кулак вперёд — и полетели!
-🧚|Фея|Порхай и рассыпай волшебную пыльцу
-🧑‍🏫|Учитель|Пиши на доске и грози пальцем
-🧑‍🎨|Художник|Держи палитру и рисуй картину
-🧑‍🔧|Механик|Крути гайку ключом и вытри руки
-🧑‍✈️|Лётчик|Надень наушники и крути штурвал
-👷|Строитель|Стучи молотком и клади кирпичи
-🧑‍🌾|Фермер|Копай грядку и сей семена
-💂|Часовой|Стой смирно, а потом маршируй
-🥷|Ниндзя|Крадись бесшумно и делай приёмы руками
-👑|Король|Сядь на трон и важно маши рукой
-🕵️|Сыщик|Смотри в лупу и ищи следы
-🧑‍🔬|Учёный|Смешай две колбы — бах!
-🤠|Ковбой|Скачи на коне и крути лассо
-👵|Бабушка|Вяжи спицами и поправляй очки
-🧞|Джинн|Скрести руки и вылетай из лампы`],
-'Еда':['🍌',`🍌|Банан|Очисти с трёх сторон и откуси
-🍎|Яблоко|Сорви с дерева, протри и хрусти
-🍋|Лимон|Откуси и скривись
-🍉|Арбуз|Большой и круглый! Ешь и плюй косточки
-🍝|Макароны|Накрути на вилку и втяни длинную
-🍕|Пицца|Раскатай тесто и тяни сыр
-🥚|Яйцо|Разбей скорлупу двумя руками
-🍿|Попкорн|Прыгай, как зёрнышко, и ешь горстями
-🍭|Леденец|Держи палочку и лижи по кругу
-🥕|Морковка|Выдерни из грядки и хрусти, как заяц
-🧅|Лук|Режь и вытирай слёзы
-🌽|Кукуруза|Грызи, как будто играешь на гармошке
-☕|Чай|Подуй, отпей и отставь мизинец
-🍯|Мёд|Зачерпни ложкой, тянется и липнет
-🍫|Шоколадка|Разверни фольгу и откуси кусочек
-🍓|Клубника|Сорви ягодку и положи в рот
-🍇|Виноград|Подними гроздь и отрывай ягодки ртом
-🍞|Хлеб|Отрежь ломтик и намажь маслом
-🥞|Блины|Подбрось блин на сковородке и поймай
-🍲|Суп|Дуй на ложку и хлебай
-🥛|Молоко|Выпей стакан и вытри «усы»
-🍔|Бургер|Держи двумя руками и широко открой рот
-🌭|Хот-дог|Выдави кетчуп и откуси
-🥒|Огурец|Хрусти, хрусти, хрусти
-🥜|Орехи|Расколи скорлупу и достань орешек
-🍬|Конфета|Разверни фантик и положи за щёку
-🍩|Пончик|Посмотри через дырку и откуси
-🥣|Каша|Помешай ложкой и ешь, дуя на неё
-🧀|Сыр|Понюхай, отрежь и посмотри в дырочку`],
-'Вещи':['🚗',`🚗|Машина|Крути руль и жми на педали
-✈️|Самолёт|Руки — крылья, разгонись и взлети
-🚂|Поезд|Крути локтями, как колёсами
-🚀|Ракета|Руки над головой, присядь и взлети
-🚁|Вертолёт|Крути рукой над головой
-☂️|Зонтик|Раскрой над головой и обойди лужу
-⏰|Будильник|Трясись, а потом стукни по кнопке
-🎈|Воздушный шар|Надуй, завяжи и отпусти
-✂️|Ножницы|Режь двумя пальцами
-🧹|Метла|Подмети пол, а потом улети на ней
-🪞|Зеркало|Любуйся собой и поправь волосы
-📷|Фотоаппарат|Прицелься и щёлкни
-🥁|Барабан|Стучи палочками
-🎹|Пианино|Бегай пальцами по клавишам
-🫧|Мыльные пузыри|Дуй в колечко и лопай пальцем
-🪁|Воздушный змей|Держи верёвочку и беги, глядя вверх
-🧸|Плюшевый мишка|Обними крепко и покачай
-🚌|Автобус|Крути большой руль и открывай двери
-🚢|Корабль|Качайся на волнах и смотри вдаль
-🛴|Самокат|Оттолкнись ногой и катись
-🔦|Фонарик|Включи и свети по тёмным углам
-🪑|Стул|Присядь, будто на стул, и замри
-🛏️|Кровать|Ляг, укройся одеялом и обними подушку
-📺|Телевизор|Щёлкай пультом и смотри
-💻|Компьютер|Стучи по клавишам и кликай мышкой
-🔨|Молоток|Стучи по гвоздю — ай, палец!
-🎒|Рюкзак|Надень на спину и шагай в школу
-🧲|Магнит|Тяни руки и притягивай всё вокруг
-🔑|Ключ|Вставь в замок и поверни
-⌚|Часы|Посмотри на запястье и постучи по нему
-🪀|Йо-йо|Опускай и поднимай на верёвочке
-🧽|Губка|Намочи, выжми и три тарелку`]};
+'Новый год':['🎄',`🎅|Дед Мороз|Погладь длинную бороду и достань подарки из мешка|Santa Claus|Stroke your long beard and pull presents out of the sack
+⛄|Снеговик|Скатай три кома и замри, руки в стороны|Snowman|Roll three snowballs and freeze, arms out wide
+🎄|Ёлка|Руки вниз домиком, потом зажги огоньки пальцами|Christmas tree|Make a roof with your arms, then light the lights with your fingers
+🎁|Подарок|Развяжи бант, открой коробку и ахни|Present|Untie the bow, open the box and say wow
+🦌|Олень|Сделай рога из ладоней и поскачи|Reindeer|Make antlers with your hands and gallop
+❄️|Снежинка|Кружись и тихо опускайся на пол|Snowflake|Spin around and float slowly to the floor
+🎆|Салют|Присядь, подпрыгни и раскинь руки|Fireworks|Crouch, jump up and throw your arms wide
+⛷️|Лыжник|Отталкивайся палками и скользи|Skier|Push with your poles and glide
+🛷|Санки|Сядь, держи верёвочку и мчись с горки|Sled|Sit down, hold the rope and zoom downhill
+⛸️|Коньки|Скользи ногами по полу, руки за спину|Ice skates|Slide your feet on the floor, hands behind your back
+🍊|Мандарин|Почисти, раздели на дольки и съешь|Tangerine|Peel it, split it into pieces and eat it
+🧤|Варежки|Надень на руки и похлопай|Mittens|Put them on your hands and clap
+🎉|Хлопушка|Дёрни за верёвочку и вздрогни|Party popper|Pull the string and jump
+🕯️|Свеча|Стой ровно, потом задуй огонёк|Candle|Stand up straight, then blow out the flame
+🧊|Сосулька|Вытянись в струнку и капай с носа|Icicle|Stretch up tall and drip from your nose
+🧣|Шарф|Обмотай шею и завяжи узелок|Scarf|Wrap it around your neck and tie a knot
+🎊|Конфетти|Подбрось вверх и смотри, как сыплется|Confetti|Toss it up and watch it fall
+🏒|Хоккей|Веди шайбу клюшкой и забей гол|Hockey|Push the puck with your stick and score a goal
+🔔|Колокольчик|Покачивайся из стороны в сторону: динь-дон|Little bell|Sway side to side: ding-dong
+🍪|Пряник|Укрась глазурью и откуси|Gingerbread|Decorate it with icing and take a bite
+🌟|Звезда на ёлке|Встань на цыпочки и надень звезду на макушку|Star on the tree|Stand on tiptoes and put the star on top
+🥶|Мороз|Трясись, дыши на ладошки и три уши|Freezing cold|Shiver, blow on your hands and rub your ears
+🧦|Тёплые носки|Натяни на ноги и пошевели пальцами|Warm socks|Pull them on your feet and wiggle your toes
+🌨️|Снегопад|Подставь ладошки и лови снежинки языком|Snowfall|Hold out your hands and catch snowflakes on your tongue
+🎶|Хоровод|Держи соседей за руки и иди по кругу|Round dance|Hold hands with your neighbors and walk in a circle`],
+'Звери':['🐰',`🐰|Заяц|Ушки из ладошек и прыг-скок|Bunny|Make ears with your hands and hop hop hop
+🐻|Медведь|Ходи вразвалку и ешь мёд лапой|Bear|Waddle along and eat honey with your paw
+🐱|Кошка|Умойся лапкой и выгни спину|Cat|Wash with your paw and arch your back
+🐶|Собака|Виляй хвостом и дай лапу|Dog|Wag your tail and give a paw
+🐘|Слон|Рука — это хобот, шагай тяжело|Elephant|Your arm is a trunk, stomp heavily
+🐵|Обезьяна|Чеши бока и ешь банан|Monkey|Scratch your sides and eat a banana
+🐸|Лягушка|Присядь и прыгай, лови комара языком|Frog|Crouch and jump, catch a fly with your tongue
+🐧|Пингвин|Руки прижми, ходи мелкими шажками|Penguin|Press your arms down and take tiny steps
+🐍|Змея|Ползи и извивайся|Snake|Crawl and wiggle
+🦁|Лев|Покажи гриву и зарычи без звука|Lion|Show your mane and roar without a sound
+🦒|Жираф|Вытяни шею и жуй листья сверху|Giraffe|Stretch your neck and munch leaves from above
+🦘|Кенгуру|Прыгай и гладь малыша в сумке|Kangaroo|Hop and pat the baby in your pouch
+🐔|Курица|Маши крыльями и клюй зёрнышки|Chicken|Flap your wings and peck at seeds
+🦀|Краб|Ходи боком и щёлкай клешнями|Crab|Walk sideways and snap your claws
+🦋|Бабочка|Плавно маши крыльями и сядь на цветок|Butterfly|Flap your wings gently and land on a flower
+🐢|Черепаха|Ползи медленно и спрячь голову|Turtle|Crawl slowly and hide your head
+🐴|Лошадь|Скачи и бей копытом|Horse|Gallop and stamp your hoof
+🐊|Крокодил|Руки — большая пасть: хлоп!|Crocodile|Make a big mouth with your arms: snap!
+🐭|Мышка|Поджми лапки, шмыгай и нюхай сыр|Mouse|Tuck in your paws, sniff and smell the cheese
+🐷|Поросёнок|Сделай пальцем пятачок и валяйся в луже|Piglet|Make a snout with your finger and roll in the mud
+🐮|Корова|Рога из пальцев, жуй траву|Cow|Make horns with your fingers and chew grass
+🐑|Овечка|Покажи кудряшки и щипли травку|Sheep|Show your curly wool and nibble grass
+🦊|Лиса|Помаши пушистым хвостом и крадись на цыпочках|Fox|Swish your fluffy tail and sneak on tiptoes
+🐺|Волк|Подними голову к луне и вой без звука|Wolf|Lift your head to the moon and howl without a sound
+🦉|Сова|Сделай круглые глаза из пальцев и крути головой|Owl|Make round eyes with your fingers and turn your head
+🐟|Рыбка|Ладошка — плавник, открывай и закрывай рот|Fish|Your hand is a fin, open and close your mouth
+🐝|Пчела|Лети зигзагом и садись на цветы|Bee|Fly in zigzags and land on flowers
+🐌|Улитка|Домик на спине, ползи очень-очень медленно|Snail|Carry a house on your back and crawl very, very slowly
+🦆|Утка|Ходи вперевалку, руки — крылышки|Duck|Waddle along, arms are little wings
+🐿️|Белка|Грызи орешек, держа его двумя лапками|Squirrel|Nibble a nut, holding it in both paws
+🦔|Ёжик|Свернись клубочком, пальцы — иголки|Hedgehog|Curl up in a ball, fingers are prickles
+🐬|Дельфин|Ныряй дугой и выпрыгивай из воды|Dolphin|Dive in an arc and jump out of the water
+🐙|Осьминог|Шевели руками во все стороны сразу|Octopus|Wiggle your arms in every direction at once`],
+'Что делает':['🏃',`😴|Спит|Ладошки под щёку, глаза закрыты|Sleeping|Hands under your cheek, eyes closed
+🏊|Плавает|Греби руками и дыши|Swimming|Paddle with your arms and breathe
+💃|Танцует|Просто танцуй!|Dancing|Just dance!
+🪥|Чистит зубы|Выдави пасту и три щёткой|Brushing teeth|Squeeze out the paste and scrub with the brush
+🚿|Моется|Намыль голову и включи душ|Taking a shower|Soap up your hair and turn on the water
+🎣|Ловит рыбу|Забрось удочку, жди и тяни|Fishing|Cast the rod, wait and pull it in
+📖|Читает книгу|Листай страницы и води глазами|Reading a book|Turn the pages and move your eyes
+🎨|Рисует|Макни кисточку и води по воздуху|Drawing|Dip the brush and wave it in the air
+🍦|Ест мороженое|Лижи и дрожи от холода|Eating ice cream|Lick it and shiver from the cold
+🎸|Играет на гитаре|Перебирай струны|Playing guitar|Strum the strings
+🤧|Чихает|А-а-а… и платочек к носу|Sneezing|Ah-ah-ah... and hold a tissue to your nose
+😢|Плачет|Три глаза кулачками|Crying|Rub your eyes with your fists
+🚴|Едет на велосипеде|Крути педали и держи руль|Riding a bike|Pedal and hold the handlebars
+⚽|Играет в футбол|Ударь по мячу и радуйся голу|Playing football|Kick the ball and cheer for the goal
+📞|Говорит по телефону|Трубка у уха, кивай и смейся|Talking on the phone|Hold the phone to your ear, nod and laugh
+🎂|Задувает свечи|Набери воздуха и дуй на торт|Blowing out candles|Take a big breath and blow on the cake
+🏃|Бегает|Беги на месте быстро-быстро|Running|Run on the spot, super fast
+🤸|Делает зарядку|Наклоны, приседания, руки вверх|Doing exercises|Bend, squat and reach your hands up
+🧹|Подметает|Мети пол веником и собери в совок|Sweeping|Sweep the floor with a broom and scoop it up
+🍳|Жарит яичницу|Разбей яйцо на сковородку и переверни|Frying eggs|Crack an egg into the pan and flip it
+😂|Смеётся|Держись за живот и хохочи без звука|Laughing|Hold your tummy and laugh without a sound
+🥱|Зевает|Широко открой рот и сладко потянись|Yawning|Open your mouth wide and stretch sweetly
+🤫|Секретничает|Шепни на ушко и прижми палец к губам|Whispering a secret|Whisper in an ear and press a finger to your lips
+🏀|Играет в баскетбол|Веди мяч и брось в кольцо|Playing basketball|Bounce the ball and throw it in the hoop
+🧗|Лезет на гору|Цепляйся руками и подтягивайся вверх|Climbing a mountain|Grab with your hands and pull yourself up
+🙈|Прячется|Закрой глаза ладошками: меня нет!|Hiding|Cover your eyes with your hands: I'm not here!
+🎤|Поёт|Держи микрофон и широко открывай рот|Singing|Hold the microphone and open your mouth wide
+🏋️|Поднимает штангу|Присядь, ухватись и подними тяжесть над головой|Lifting weights|Crouch, grab the bar and lift it over your head
+🛹|Катается на скейте|Оттолкнись ногой и балансируй руками|Skateboarding|Push off with your foot and balance with your arms
+🥊|Боксирует|Прыгай и бей кулаками воздух|Boxing|Bounce and punch the air with your fists
+🌱|Поливает цветы|Возьми лейку и полей каждый цветок|Watering flowers|Take the watering can and water every flower`],
+'Кто это':['🦸',`🧑‍⚕️|Доктор|Послушай сердце и посмотри горло|Doctor|Listen to the heartbeat and look at the throat
+🧑‍🍳|Повар|Помешай суп, попробуй и посоли|Cook|Stir the soup, taste it and add salt
+🧑‍🚒|Пожарный|Направь шланг и залей огонь|Firefighter|Aim the hose and put out the fire
+👮|Полицейский|Останови машину рукой и отдай честь|Police officer|Stop the car with your hand and salute
+🧑‍🚀|Космонавт|Надень шлем и пари в невесомости|Astronaut|Put on your helmet and float in zero gravity
+👸|Принцесса|Поправь корону и сделай реверанс|Princess|Fix your crown and curtsy
+🏴‍☠️|Пират|Закрой глаз и смотри в подзорную трубу|Pirate|Cover one eye and look through a spyglass
+🧙|Волшебник|Взмахни палочкой и удивись|Wizard|Wave your wand and look amazed
+🤖|Робот|Двигайся рывками, руки прямые|Robot|Move in jerks, arms straight
+👻|Привидение|Подними руки и медленно плыви|Ghost|Raise your arms and float slowly
+🤡|Клоун|Жонглируй и корчи рожицы|Clown|Juggle and make funny faces
+🧜‍♀️|Русалка|Ноги вместе — это хвост, расчёсывай волосы|Mermaid|Keep your legs together like a tail and comb your hair
+👶|Малыш|Ползай и соси палец|Baby|Crawl around and suck your thumb
+🦸|Супергерой|Кулак вперёд — и полетели!|Superhero|Fist forward and fly away!
+🧚|Фея|Порхай и рассыпай волшебную пыльцу|Fairy|Flutter around and sprinkle magic dust
+🧑‍🏫|Учитель|Пиши на доске и грози пальцем|Teacher|Write on the board and wag your finger
+🧑‍🎨|Художник|Держи палитру и рисуй картину|Painter|Hold a palette and paint a picture
+🧑‍🔧|Механик|Крути гайку ключом и вытри руки|Mechanic|Turn a bolt with a wrench and wipe your hands
+🧑‍✈️|Лётчик|Надень наушники и крути штурвал|Pilot|Put on headphones and turn the wheel
+👷|Строитель|Стучи молотком и клади кирпичи|Builder|Hammer and stack bricks
+🧑‍🌾|Фермер|Копай грядку и сей семена|Farmer|Dig a garden bed and sow seeds
+💂|Часовой|Стой смирно, а потом маршируй|Guard|Stand at attention, then march
+🥷|Ниндзя|Крадись бесшумно и делай приёмы руками|Ninja|Sneak silently and do moves with your hands
+👑|Король|Сядь на трон и важно маши рукой|King|Sit on the throne and wave your hand proudly
+🕵️|Сыщик|Смотри в лупу и ищи следы|Detective|Look through a magnifying glass and search for clues
+🧑‍🔬|Учёный|Смешай две колбы — бах!|Scientist|Mix two flasks: boom!
+🤠|Ковбой|Скачи на коне и крути лассо|Cowboy|Ride a horse and swing a lasso
+👵|Бабушка|Вяжи спицами и поправляй очки|Grandma|Knit with needles and fix your glasses
+🧞|Джинн|Скрести руки и вылетай из лампы|Genie|Cross your arms and pop out of the lamp`],
+'Еда':['🍌',`🍌|Банан|Очисти с трёх сторон и откуси|Banana|Peel it from three sides and take a bite
+🍎|Яблоко|Сорви с дерева, протри и хрусти|Apple|Pick it from the tree, rub it and crunch
+🍋|Лимон|Откуси и скривись|Lemon|Take a bite and make a sour face
+🍉|Арбуз|Большой и круглый! Ешь и плюй косточки|Watermelon|Big and round! Eat it and spit out the seeds
+🍝|Макароны|Накрути на вилку и втяни длинную|Pasta|Twirl it on a fork and slurp up the long noodle
+🍕|Пицца|Раскатай тесто и тяни сыр|Pizza|Roll out the dough and stretch the cheese
+🥚|Яйцо|Разбей скорлупу двумя руками|Egg|Crack the shell with both hands
+🍿|Попкорн|Прыгай, как зёрнышко, и ешь горстями|Popcorn|Pop up like a kernel and eat handfuls
+🍭|Леденец|Держи палочку и лижи по кругу|Lollipop|Hold the stick and lick in circles
+🥕|Морковка|Выдерни из грядки и хрусти, как заяц|Carrot|Pull it from the garden and crunch like a bunny
+🧅|Лук|Режь и вытирай слёзы|Onion|Chop it and wipe away the tears
+🌽|Кукуруза|Грызи, как будто играешь на гармошке|Corn|Nibble it as if you're playing a harmonica
+☕|Чай|Подуй, отпей и отставь мизинец|Tea|Blow on it, sip and stick out your pinky
+🍯|Мёд|Зачерпни ложкой, тянется и липнет|Honey|Scoop it with a spoon, it's stretchy and sticky
+🍫|Шоколадка|Разверни фольгу и откуси кусочек|Chocolate bar|Unwrap the foil and take a bite
+🍓|Клубника|Сорви ягодку и положи в рот|Strawberry|Pick a berry and pop it in your mouth
+🍇|Виноград|Подними гроздь и отрывай ягодки ртом|Grapes|Lift a bunch and pull off berries with your mouth
+🍞|Хлеб|Отрежь ломтик и намажь маслом|Bread|Cut a slice and spread butter
+🥞|Блины|Подбрось блин на сковородке и поймай|Pancakes|Toss a pancake in the pan and catch it
+🍲|Суп|Дуй на ложку и хлебай|Soup|Blow on the spoon and slurp
+🥛|Молоко|Выпей стакан и вытри «усы»|Milk|Drink a glass and wipe your milk mustache
+🍔|Бургер|Держи двумя руками и широко открой рот|Burger|Hold it with both hands and open your mouth wide
+🌭|Хот-дог|Выдави кетчуп и откуси|Hot dog|Squeeze on ketchup and take a bite
+🥒|Огурец|Хрусти, хрусти, хрусти|Cucumber|Crunch, crunch, crunch
+🥜|Орехи|Расколи скорлупу и достань орешек|Nuts|Crack the shell and take out the nut
+🍬|Конфета|Разверни фантик и положи за щёку|Candy|Unwrap the wrapper and tuck it in your cheek
+🍩|Пончик|Посмотри через дырку и откуси|Donut|Look through the hole and take a bite
+🥣|Каша|Помешай ложкой и ешь, дуя на неё|Porridge|Stir with a spoon and eat, blowing on it
+🧀|Сыр|Понюхай, отрежь и посмотри в дырочку|Cheese|Sniff it, cut it and peek through the hole`],
+'Вещи':['🚗',`🚗|Машина|Крути руль и жми на педали|Car|Turn the wheel and press the pedals
+✈️|Самолёт|Руки — крылья, разгонись и взлети|Airplane|Arms are wings, speed up and take off
+🚂|Поезд|Крути локтями, как колёсами|Train|Swing your elbows like wheels
+🚀|Ракета|Руки над головой, присядь и взлети|Rocket|Arms over your head, crouch and blast off
+🚁|Вертолёт|Крути рукой над головой|Helicopter|Spin your arm over your head
+☂️|Зонтик|Раскрой над головой и обойди лужу|Umbrella|Open it over your head and step around the puddle
+⏰|Будильник|Трясись, а потом стукни по кнопке|Alarm clock|Shake, then smack the button
+🎈|Воздушный шар|Надуй, завяжи и отпусти|Balloon|Blow it up, tie it and let go
+✂️|Ножницы|Режь двумя пальцами|Scissors|Snip with two fingers
+🧹|Метла|Подмети пол, а потом улети на ней|Broom|Sweep the floor, then fly away on it
+🪞|Зеркало|Любуйся собой и поправь волосы|Mirror|Admire yourself and fix your hair
+📷|Фотоаппарат|Прицелься и щёлкни|Camera|Take aim and click
+🥁|Барабан|Стучи палочками|Drum|Bang with drumsticks
+🎹|Пианино|Бегай пальцами по клавишам|Piano|Run your fingers over the keys
+🫧|Мыльные пузыри|Дуй в колечко и лопай пальцем|Soap bubbles|Blow through the ring and pop them with a finger
+🪁|Воздушный змей|Держи верёвочку и беги, глядя вверх|Kite|Hold the string and run, looking up
+🧸|Плюшевый мишка|Обними крепко и покачай|Teddy bear|Hug it tight and rock it
+🚌|Автобус|Крути большой руль и открывай двери|Bus|Turn the big wheel and open the doors
+🚢|Корабль|Качайся на волнах и смотри вдаль|Ship|Rock on the waves and look far away
+🛴|Самокат|Оттолкнись ногой и катись|Scooter|Push off with your foot and roll
+🔦|Фонарик|Включи и свети по тёмным углам|Flashlight|Switch it on and shine it in dark corners
+🪑|Стул|Присядь, будто на стул, и замри|Chair|Sit down as if on a chair and freeze
+🛏️|Кровать|Ляг, укройся одеялом и обними подушку|Bed|Lie down, pull up the blanket and hug the pillow
+📺|Телевизор|Щёлкай пультом и смотри|TV|Click the remote and watch
+💻|Компьютер|Стучи по клавишам и кликай мышкой|Computer|Tap the keys and click the mouse
+🔨|Молоток|Стучи по гвоздю — ай, палец!|Hammer|Hit the nail: ouch, my finger!
+🎒|Рюкзак|Надень на спину и шагай в школу|Backpack|Put it on your back and walk to school
+🧲|Магнит|Тяни руки и притягивай всё вокруг|Magnet|Stretch out your arms and pull everything toward you
+🔑|Ключ|Вставь в замок и поверни|Key|Put it in the lock and turn
+⌚|Часы|Посмотри на запястье и постучи по нему|Watch|Look at your wrist and tap it
+🪀|Йо-йо|Опускай и поднимай на верёвочке|Yo-yo|Drop it and pull it up on the string
+🧽|Губка|Намочи, выжми и три тарелку|Sponge|Soak it, squeeze it and scrub a plate`]};
 const D={};for(const k in C)D[k]=C[k][1].split('\n').map(l=>l.split('|'));
+const CL={'Новый год':'New Year','Звери':'Animals','Что делает':'Actions','Кто это':'Who is it','Еда':'Food','Вещи':'Things'};
+const DN={ru:['Дочка','Папа'],en:['Daughter','Dad']};
+const T={
+ru:{title:'Крокодил для детей',desc:document.getElementById('desc').content,langLabel:'Язык',h1:'Крокодил',mix:'Всё вперемешку',sets:'Наборы картинок',who:'Кто играет',t0:'Без времени',t1:'1 минута',t2:'2 минуты',time:'Время на показ',goalH:'До скольких звёзд',goalA:'До скольких звёзд играем',play:'Играть!',quit:'Закончить',undo:'Отменить',score:'Счёт',guessed:'Кто угадал?',nobody:'Никто',back:'Назад',skip:'Другая картинка',ok:'Угадали!',again:'Ещё раз!',menu:'Меню',undo2:'Отменить звезду',stars:'звёзд',player:'Игрок',add:'+ Добавить',del:'Убрать игрока',shows:'Показывает: ',secret:'Секрет!',peek:'{n}, нажми и посмотри картинку. Остальные не подглядывают!',noWords:'Показывай без слов!',again2:'Нажми, чтобы подсмотреть ещё раз',hide:'Нажми, чтобы спрятать',timeUp:'Время вышло!',draw:'Ура! Ничья!',first:'Ура! Первое место: '},
+en:{title:'Charades for Kids',desc:'Kids\' charades game with pictures for those who cannot read yet. The host secretly looks at a big picture and acts it out without words, the others guess, and whoever guesses gets a star and acts next. Yellow screen, a drawn green crocodile, six card sets, a mix-it-all mode, two to ten players, a timer and hints on how to act.',langLabel:'Language',h1:'Crocodile',mix:'Mix it all up',sets:'Picture sets',who:'Who is playing',t0:'No timer',t1:'1 minute',t2:'2 minutes',time:'Time to act',goalH:'Play to how many stars',goalA:'Play to how many stars',play:'Play!',quit:'Finish',undo:'Undo',score:'Score',guessed:'Who guessed it?',nobody:'Nobody',back:'Back',skip:'Another picture',ok:'Got it!',again:'Again!',menu:'Menu',undo2:'Undo the star',stars:'stars',player:'Player',add:'+ Add',del:'Remove player',shows:'Acting: ',secret:'Secret!',peek:'{n}, tap and look at the picture. Everyone else, no peeking!',noWords:'Act it out, no words!',again2:'Tap to peek again',hide:'Tap to hide',timeUp:'Time is up!',draw:'Hooray! It\'s a tie!',first:'Hooray! First place: '}};
 const $=i=>document.getElementById(i),names=Object.keys(C);
-let S={cats:names.slice(),t:0,g:5,n:['Дочка','Папа'],scr:'home',got:[],turn:0,card:null,open:false,used:[],end:0};
-try{const o=JSON.parse(localStorage.getItem('krokodil'));if(o){S.t=o.t|0;S.g=o.g||5;S.n=o.n||S.n;const c=(o.cats||[]).filter(k=>D[k]);if(c.length)S.cats=c}}catch{}
-const save=()=>{try{localStorage.setItem('krokodil',JSON.stringify({cats:S.cats,t:S.t,g:S.g,n:S.n}))}catch{}};
+let S={cats:names.slice(),t:0,g:5,n:DN.ru.slice(),lang:'ru',scr:'home',got:[],turn:0,card:null,open:false,used:[],end:0};
+const lang0=(navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en';S.lang=lang0;
+const isDef=n=>n.length===2&&['ru','en'].some(l=>n[0]===DN[l][0]&&n[1]===DN[l][1]);
+try{const o=JSON.parse(localStorage.getItem('krokodil'));if(o){S.t=o.t|0;S.g=o.g||5;S.n=o.n||S.n;if(T[o.lang])S.lang=o.lang;const c=(o.cats||[]).filter(k=>D[k]);if(c.length)S.cats=c}}catch{}
+if(isDef(S.n))S.n=DN[S.lang].slice();
+const L=()=>T[S.lang],cw=c=>S.lang==='en'?c[3]:c[1],ch=c=>S.lang==='en'?c[4]:c[2],lab=k=>S.lang==='en'?CL[k]:k;
+const save=()=>{try{localStorage.setItem('krokodil',JSON.stringify({cats:S.cats,t:S.t,g:S.g,n:S.n,lang:S.lang}))}catch{}};
 let ac;const beep=f=>{try{ac=ac||new AudioContext();ac.resume();f.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type='triangle';o.frequency.value=q;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch{}};
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const draw=()=>{
@@ -323,42 +336,48 @@ const draw=()=>{
   if(sets.length>1&&S.card){const o=sets.filter(a=>!D[S.last]?.includes(a[0]));if(o.length)sets=o}
   const pool=sets[Math.random()*sets.length|0];S.last=names.find(k=>D[k].includes(pool[0]));
   S.card=pool[Math.random()*pool.length|0];S.used.push(S.card[1]);S.open=false;S.end=0};
-const star='<svg class="st" viewBox="0 0 24 24" aria-label="звёзд"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.3 9.3l7.5-.9z"/></svg>';
-const nm=i=>S.n[i].trim()||'Игрок '+(i+1),pts=i=>S.got.filter(x=>x.p===i).length;
+const star=()=>'<svg class="st" viewBox="0 0 24 24" aria-label="'+L().stars+'"><path d="M12 1.5l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.3 9.3l7.5-.9z"/></svg>';
+const nm=i=>S.n[i].trim()||L().player+' '+(i+1),pts=i=>S.got.filter(x=>x.p===i).length;
 let rang=false;
 const tick=()=>{if(S.pick)return;
   let s='';if(S.t&&S.scr==='game'){const l=S.end?Math.max(0,Math.ceil((S.end-Date.now())/1000)):S.t;
-    s=l?(l/60|0)+':'+String(l%60).padStart(2,'0'):'Время вышло!';
+    s=l?(l/60|0)+':'+String(l%60).padStart(2,'0'):L().timeUp;
     if(!l&&!rang){rang=true;beep([500,400,300])}if(l)rang=false}
   if($('clock').textContent!==s)$('clock').textContent=s};
 const all=()=>S.cats.length===names.length;
-const people=()=>{$('names').innerHTML=S.n.map((x,i)=>`<div><input id="n${i}" maxlength="14" autocomplete="off" aria-label="Игрок ${i+1}" placeholder="Игрок ${i+1}" value="${esc(x)}">${S.n.length>2?`<button class="del" data-i="${i}" aria-label="Убрать игрока ${i+1}">×</button>`:''}</div>`).join('')+(S.n.length<10?'<button id="add">+ Добавить</button>':'')};
+const people=()=>{$('names').innerHTML=S.n.map((x,i)=>`<div><input id="n${i}" maxlength="14" autocomplete="off" aria-label="${L().player} ${i+1}" placeholder="${L().player} ${i+1}" value="${esc(x)}">${S.n.length>2?`<button class="del" data-i="${i}" aria-label="${L().del} ${i+1}">×</button>`:''}</div>`).join('')+(S.n.length<10?`<button id="add">${L().add}</button>`:'')};
 const show=()=>{
+  document.documentElement.lang=S.lang;document.title=L().title;$('desc').content=L().desc;
+  document.querySelectorAll('[data-tx]').forEach(e=>e.textContent=L()[e.dataset.tx]);
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',L()[e.dataset.ta]));
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
   $('mix').setAttribute('aria-pressed',all());
   for(const k of['home','game','win'])$(k).hidden=S.scr!==k;
-  $('cats').innerHTML=names.map(k=>`<button data-k="${k}" aria-pressed="${!all()&&S.cats.includes(k)}"><span class="e">${C[k][0]}</span>${k}</button>`).join('');
+  $('cats').innerHTML=names.map(k=>`<button data-k="${k}" aria-pressed="${!all()&&S.cats.includes(k)}"><span class="e">${C[k][0]}</span>${lab(k)}</button>`).join('');
   document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.g));
   document.querySelectorAll('#times button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.t));
   if(S.scr==='game'){
-    $('score').innerHTML=S.n.map((_,i)=>`<span class="${i===S.turn?'now':''}">${esc(nm(i))} <b>${pts(i)}</b>${star}</span>`).join('');
+    $('score').innerHTML=S.n.map((_,i)=>`<span class="${i===S.turn?'now':''}">${esc(nm(i))} <b>${pts(i)}</b>${star()}</span>`).join('');
     const w=nm(S.turn);
     $('card').hidden=$('acts').hidden=$('who').hidden=!!S.pick;$('pick').hidden=!S.pick;$('undo').hidden=!S.prev||!!S.pick;
     $('who2').innerHTML=S.n.map((_,i)=>i===S.turn?'':`<button data-i="${i}">${esc(nm(i))}</button>`).join('');
-    $('who').textContent='Показывает: '+w;
+    $('who').textContent=L().shows+w;
     $('card').className=S.open?'':'back';
-    $('card').innerHTML=S.open?`<span id="pic" class="e">${S.card[0]}</span><span id="word">${S.card[1]}</span><span id="hint">${S.card[2]}</span><small>Нажми, чтобы спрятать</small>`
-    :`<svg viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg><span id="word">${S.end||S.seen?'Показывай без слов!':'Секрет!'}</span><span id="hint">${S.end||S.seen?'Нажми, чтобы подсмотреть ещё раз':esc(w)+', нажми и посмотри картинку. Остальные не подглядывают!'}</span>`;
+    $('card').innerHTML=S.open?`<span id="pic" class="e">${S.card[0]}</span><span id="word">${cw(S.card)}</span><span id="hint">${ch(S.card)}</span><small>${L().hide}</small>`
+    :`<svg viewBox="0 0 320 250" aria-hidden="true"><use href="#croc"/></svg><span id="word">${S.end||S.seen?L().noWords:L().secret}</span><span id="hint">${S.end||S.seen?L().again2:L().peek.replace('{n}',esc(w))}</span>`;
     $('ok').disabled=!S.seen;$('ok').style.opacity=S.seen?1:.45}
   if(S.scr==='win'){$('undo2').hidden=!S.prev;
     const l=S.n.map((_,i)=>({i,k:pts(i)})).sort((a,b)=>b.k-a.k),top=l.filter(x=>x.k===l[0].k);
-    $('hooray').textContent=top.length>1?'Ура! Ничья!':'Ура! Первое место: '+nm(l[0].i);
-    $('got').innerHTML=l.map(x=>`<div class="${x.k===l[0].k?'first':''}"><span>${esc(nm(x.i))}</span><b>${x.k}${star}</b>${x.k?`<span class="e">${S.got.filter(g=>g.p===x.i).map(g=>g.e).join(' ')}</span>`:''}</div>`).join('')}
+    $('hooray').textContent=top.length>1?L().draw:L().first+nm(l[0].i);
+    $('got').innerHTML=l.map(x=>`<div class="${x.k===l[0].k?'first':''}"><span>${esc(nm(x.i))}</span><b>${x.k}${star()}</b>${x.k?`<span class="e">${S.got.filter(g=>g.p===x.i).map(g=>g.e).join(' ')}</span>`:''}</div>`).join('')}
   tick()};
 const next=()=>{draw();S.seen=false;rang=false;show()};
 const begin=()=>{S.scr='game';S.got=[];S.prev=null;S.pick=false;S.turn=0;S.card=null;next();scrollTo(0,0)};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,on=S.cats.includes(k);
   S.cats=all()?[k]:on?S.cats.filter(x=>x!==k):[...S.cats,k];if(!S.cats.length)S.cats=names.slice();save();show();
   document.querySelector(`#cats [data-k="${k}"]`).focus({preventScroll:true})};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===S.lang)return;
+  const d=isDef(S.n);S.lang=b.dataset.l;if(d)S.n=DN[S.lang].slice();save();people();show()};
 $('times').onclick=e=>{const b=e.target.closest('button');if(b){S.t=+b.dataset.t;save();show()}};
 $('mix').onclick=()=>{S.cats=names.slice();save();show()};
 $('names').oninput=e=>{S.n[+e.target.id.slice(1)]=e.target.value;save()};
@@ -381,7 +400,7 @@ $('none').onclick=()=>award(-1);
 $('back').onclick=()=>{S.pick=false;if(S.end)S.end=Date.now()+S.left;show()};
 $('undo').onclick=$('undo2').onclick=()=>{const p=S.prev;if(!p)return;S.got=S.got.slice(0,p.k);S.turn=p.turn;S.card=p.card;S.prev=null;S.scr='game';S.open=false;S.seen=true;S.end=0;S.pick=S.n.length>2;show();scrollTo(0,0)};
 setInterval(tick,250);
-const boot=d=>{if(d&&d.scr){S=d;S.g=S.g||5;S.got=S.got.filter(x=>x.e)}people();show()};
+const boot=d=>{if(d&&d.scr){S=d;S.g=S.g||5;S.got=S.got.filter(x=>x.e);S.lang=T[S.lang]?S.lang:lang0}people();show()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
